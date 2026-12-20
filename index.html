@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spot On 使用流程</title>
-<meta name="claude:search" content="Spot On 的使用流程介紹網站：用鏡頭畫面自動微調 grandMA3／grandMA2 燈具的 Pan/Tilt，讓光點對準瞄準點，修正 Position offset。頁面以深色舞台插圖開場，依序說明事前準備、連線、畫面設定、自動對準、結果表、手機當無線鏡頭與兩種存法，附介面截圖、快捷鍵、注意事項與安裝檔下載連結。類似軟體的產品介紹頁或快速上手指南。">
+<meta name="claude:search" content="Spot On 的使用說明網站：用鏡頭或手機看光點，自動微調 grandMA3／grandMA2 燈具 Pan/Tilt 對準瞄準點，修完存成 Preset 或 Offset。深色舞台插圖開場，接著三步驟上手、事前準備、詳細步驟、手機當鏡頭、常見問題與安裝檔下載。類似軟體的產品介紹頁或快速上手指南。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -104,6 +104,27 @@ kbd{font:700 15px "Inter Tight",sans-serif;min-width:34px;height:34px;display:gr
 .pnote li+li{margin-top:8px}
 @media(max-width:900px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.plist{grid-template-columns:minmax(0,1fr)}}
+.quick{background:var(--red);color:#fff}
+.quick ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;counter-reset:q}
+.quick li{background:rgba(0,0,0,.22);padding:22px 20px;counter-increment:q}
+.quick li::before{content:counter(q);display:block;font:800 40px/1 "Inter Tight",sans-serif;margin-bottom:10px}
+.quick b{display:block;font-size:20px;margin-bottom:6px}
+.quick span{color:#ffe2dd}
+.prep .card{margin-top:24px}
+.prep .tag{margin-right:6px}
+.shot .list{margin-top:24px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pick div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:14px}
+.pick b{display:block;margin-bottom:4px}
+.pick span{font-size:15px;color:#d6d6d3}
+details{margin-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+details p{color:#d6d6d3;margin-top:6px}
+.qa{margin-top:20px;display:grid;gap:8px}
+.qa details{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px}
+.qa details:not([open]){padding-bottom:4px}
+@media(max-width:760px){.quick ol,.pick{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 footer img{width:28px;height:28px;border-radius:6px}
@@ -134,7 +155,7 @@ nav .brand span{display:none}
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt=""><span>Spot On</span></a>
     <div class="scroll">
-      <a href="#prep">事前準備</a><a href="#ui">介面</a><a href="#steps">操作流程</a><a href="#phone">手機鏡頭</a><a href="#save">存法</a><a href="#keys">快捷鍵</a><a href="#tips">注意事項</a><a href="#download">下載</a>
+      <a href="#steps">怎麼用</a><a href="#prep">事前準備</a><a href="#phone">手機鏡頭</a><a href="#faq">常見問題</a><a href="#download">下載</a>
     </div>
   </div>
 </nav>
@@ -142,18 +163,18 @@ nav .brand span{display:none}
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <h1>讓每一顆燈，<br>自己對準同一個點。</h1>
-      <p class="lead">Spot On 看著鏡頭、手機或 Depence 視窗裡的光點，一顆一顆微調 Pan／Tilt，直到光點落在你設定的瞄準點上，最後把修正量存成 Preset 或直接寫進 Offset。全程離線執行。</p>
+      <h1>架好鏡頭，<br>整組燈自動對準。</h1>
+      <p class="lead">換場地、重新吊掛後燈位跑掉了？Spot On 用鏡頭看光點，自動把每顆燈的 Pan／Tilt 調到你點的瞄準點上，修完一鍵存回 grandMA3／grandMA2。</p>
       <div class="chips">
         <span class="chip"><b>grandMA3</b> onPC 2.5.x</span>
         <span class="chip"><b>grandMA2</b> onPC 3.9.x</span>
         <span class="chip">Windows 安裝版 v0.6.2</span>
-        <span class="chip">手機可當無線鏡頭</span>
-        <span class="chip">不需網路</span>
+        <span class="chip">手機可當鏡頭</span>
+        <span class="chip">離線使用</span>
       </div>
       <div class="cta">
         <a class="btn main" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">下載安裝檔</a>
-        <a class="btn" href="#steps">看操作流程</a>
+        <a class="btn" href="#steps">三步驟上手</a>
       </div>
     </div>
     <svg class="stage" viewBox="0 0 600 470" role="img" aria-label="燈具光束逐步移向瞄準點，鏡頭在觀眾席拍攝">
@@ -215,26 +236,27 @@ nav .brand span{display:none}
   </div>
 </header>
 
-<section class="prep band" id="prep">
-  <div class="wrap" style="display:block">
-    <h2>開始前，在控台上準備好</h2>
-    <p class="mute" style="margin-top:10px">先另存 show，第一次用時先拿少量燈具試。</p>
-  </div>
+<section class="quick band" id="steps">
   <div class="wrap">
+    <h2>三步驟上手</h2>
+    <ol>
+      <li><b>架鏡頭、點瞄準點</b><span>鏡頭或手機對著舞台，在畫面上點一下燈要打到的位置。</span></li>
+      <li><b>按「整組自動跑」</b><span>填上要修的 Position preset，程式會一顆一顆把燈對準，大約每顆 4 到 8 秒。</span></li>
+      <li><b>勾選、存回控台</b><span>看報告確認結果，勾選要存的燈，存成 Preset 或直接寫進 Offset。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="prep band" id="prep">
+  <div class="wrap">
+    <h2>開始前，在控台準備好</h2>
     <div class="card">
-      <h3><span class="tag">MA3</span>grandMA3 onPC</h3>
       <ul>
-        <li>建一個程式專用的使用者（例如 <code>Focus</code>），程式的選取、Highlight、programmer 就不會跟你自己的混在一起。</li>
-        <li>選好要修的燈，打到預計的中心位置，存成 <b>Position pool</b> 的 preset（例如 2.5）。</li>
-        <li>同一台電腦上要裝好 onPC 2.5.x，程式透過它的 Terminal 下指令。</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><span class="tag">MA2</span>grandMA2 onPC</h3>
-      <ul>
-        <li>Setup → Console → Global Settings，把 Telnet 設成 <b>Login Enabled</b>。</li>
-        <li>onPC 必須在 Session 中，程式走 Telnet（port 30000）連線。連線時出現「Remote commandline disabled」就是 Telnet 還沒開。</li>
-        <li>一樣建議建程式專用使用者，並把中心位置存成 Position preset。</li>
+        <li>把要修的燈打到預計的中心位置，存成 <b>Position preset</b>（例如 2.5）。</li>
+        <li>建議另建一個程式專用的使用者（例如 <code>Focus</code>），程式的選取和 programmer 就不會跟你混在一起。</li>
+        <li><span class="tag">MA3</span> 同一台電腦裝好 grandMA3 onPC 2.5.x。</li>
+        <li><span class="tag">MA2</span> Setup → Console → Global Settings，Telnet 設成 <b>Login Enabled</b>，onPC 要在 Session 中。</li>
+        <li>第一次用先另存 show，拿少量燈試。</li>
       </ul>
     </div>
   </div>
@@ -242,159 +264,67 @@ nav .brand span{display:none}
 
 <section class="shot band" id="ui">
   <div class="wrap">
-    <h2>一個視窗做完全部</h2>
-    <p class="mute" style="margin-top:10px">左邊看畫面，右邊從上到下就是操作順序，下面是結果表。</p>
+    <h2>詳細步驟</h2>
+    <p class="mute" style="margin-top:10px">右邊面板從上到下就是操作順序。</p>
     <div class="frame">
-      <img src="app.png" alt="Spot On 主畫面：左側預覽與亮度對比滑桿，右側連線、畫面、自動對準、手動、偵測設定、鏡頭區塊，下方結果表與存到 Preset、執行 Offset 按鈕" width="1500" height="850">
+      <img src="app.png" alt="Spot On 主畫面：左側預覽，右側連線、畫面、自動對準等區塊，下方結果表與存到 Preset、執行 Offset 按鈕" width="1500" height="850">
       <span class="pin" style="left:83%;top:9.2%">1 連線</span>
-      <span class="pin" style="left:61%;top:20%">2 畫面來源、範圍、瞄準點</span>
-      <span class="pin" style="left:24%;top:65%">3 亮度／對比</span>
-      <span class="pin" style="left:62%;top:35.2%">4 整組自動跑</span>
-      <span class="pin" style="left:44%;top:83%">5 結果表</span>
-      <span class="pin" style="left:76%;top:91.5%">6 存到 Preset／執行 Offset</span>
+      <span class="pin" style="left:61%;top:20%">2 畫面</span>
+      <span class="pin" style="left:62%;top:35.2%">3 整組自動跑</span>
+      <span class="pin" style="left:44%;top:83%">4 結果</span>
+      <span class="pin" style="left:76%;top:91.5%">5 存起來</span>
     </div>
-    <p class="cap mute">介面截圖（表格內為測試資料）。</p>
-  </div>
-</section>
-
-<section class="steps band" id="steps">
-  <div class="wrap">
-    <h2>操作流程</h2>
     <div class="list">
-      <div class="step">
-        <div class="num">1</div>
-        <div class="h"><h3>連線</h3><p>控台／IP／使用者</p></div>
-        <ul>
-          <li>選控台 MA3 或 MA2，填 IP 與程式使用者，按「連線」。</li>
-          <li>MA2 連線時會問密碼，不會存起來，也不會寫進記錄。</li>
-          <li>右上角燈號變成已連線就可以下一步。</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <div class="h"><h3>設定畫面</h3><p>來源、偵測範圍、瞄準點</p></div>
-        <ul>
-          <li>「來源」選 Depence 視窗、USB 鏡頭，或「手機（無線，掃 QR code）」，按「開啟」。手機的用法見<a href="#phone" style="color:var(--blue)">手機當無線鏡頭</a>。</li>
-          <li>「框選」偵測範圍，只看舞台那一塊，避免被其他亮處干擾。</li>
-          <li>在預覽上點一下設定瞄準點。這三項都會記住，下次不用重設。</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <div class="h"><h3>調好畫面亮度</h3><p>亮度／對比、鏡頭曝光</p></div>
-        <ul>
-          <li>畫面太亮、光點糊成一片：對比調到 1 以下，或亮度調負的。光點太暗看不清楚：對比調高。</li>
-          <li>實體鏡頭請在「鏡頭」區關掉自動曝光，把曝光調低到光束中心不過曝；增益、白平衡也固定。</li>
-          <li>鏡頭已經全白過曝時，軟體調整救不回來，要先降曝光。</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="num">4</div>
-        <div class="h"><h3>整組自動跑</h3><p>Position preset＋縮光 preset</p></div>
-        <ul>
-          <li>Position 欄填 preset 編號，只填 <code>5</code> 會當成 <code>2.5</code>。</li>
-          <li>縮光欄填「pool.編號」，例如 <code>6.3</code>，可用逗號填多個，用來同時收 Zoom、Iris、Gobo；空白時改送 Zoom 收到最小。</li>
-          <li>先按「檢查」確認畫面、瞄準點、連線、使用者與 preset 都沒問題，再按「整組自動跑」。</li>
-          <li>程式會選出 preset 裡的燈、套縮光與 Position preset、開 Highlight，列出清單給你確認後，一顆一顆對準。</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="num">5</div>
-        <div class="h"><h3>看報告與結果表</h3><p>成功、失敗、可信度</p></div>
-        <ul>
-          <li>跑完會停下來顯示報告：幾顆成功、失敗的燈與原因、可信度低的燈。</li>
-          <li>如果試推後發現這顆燈的 Pan 和 Tilt 在畫面上幾乎往同一個方向跑（鏡頭角度太斜），程式會把燈放回原位、標成「鏡頭角度不適合」並跳下一顆，之後可換鏡頭位置重跑或手動調。</li>
-          <li>光點不在畫面內時會在附近繞圈找，超過設定秒數就放棄並回原位。修正量超過 10° 或驗證不一致會標「可信度低」，建議人工看一下。</li>
-          <li>失敗的燈排除問題後，可按「重跑失敗的燈」，或選幾列按「重跑選取的燈」，結果會更新在同一列。</li>
-          <li>每次整組跑完都會自動存一份 CSV 記錄。</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="num">6</div>
-        <div class="h"><h3>存起來</h3><p>勾選要存的燈</p></div>
+      <div class="step"><div class="num">1</div><div class="h"><h3>連線</h3></div>
+        <ul><li>選 MA3 或 MA2，填 IP 和使用者，按「連線」。</li></ul></div>
+      <div class="step"><div class="num">2</div><div class="h"><h3>設定畫面</h3></div>
+        <ul><li>「來源」選 Depence 視窗、USB 鏡頭或手機，按「開啟」。</li><li>按「框選」圈出舞台範圍，再在畫面上點一下瞄準點。下次會記住。</li></ul></div>
+      <div class="step"><div class="num">3</div><div class="h"><h3>整組自動跑</h3></div>
+        <ul><li>Position 填 preset 編號，只填 <code>5</code> 就是 2.5。</li><li>縮光填收光用的 preset，例如 <code>6.3</code>，可用逗號填多個；空白就只把 Zoom 收到最小。</li><li>按「檢查」沒問題後按「整組自動跑」，確認燈的清單，接著等它跑完。</li></ul></div>
+      <div class="step"><div class="num">4</div><div class="h"><h3>看結果</h3></div>
+        <ul><li>跑完會跳出報告，列出成功、失敗和要人工看一下的燈。</li><li>失敗的燈處理好後按「重跑失敗的燈」，結果會更新在同一列。</li></ul></div>
+      <div class="step"><div class="num">5</div><div class="h"><h3>存起來</h3></div>
         <div class="d">
-          <p>成功的燈預設已勾選，表頭「全選」可一鍵全勾或全取消。接著從右下兩個按鈕擇一，兩者都會再跳出確認視窗，按「是」才會送到控台。</p>
-          <p style="margin-top:10px"><a href="#save" style="color:var(--blue)">兩種存法的差別</a></p>
-        </div>
-      </div>
+          <p>成功的燈已經勾好，按右下其中一個按鈕，確認後才會送到控台：</p>
+          <div class="pick">
+            <div><b>存到 Preset</b><span>存成一個新的 Position preset，原本的不動。想先比對、或 MA2 要用 Presets to Offsets plugin 時用。</span></div>
+            <div><b>執行 Offset</b><span>直接寫進燈的 Position offset，所有用到這些燈的 cue 一起修正。</span></div>
+          </div>
+          <details><summary>送出的指令</summary>
+            <p>存到 Preset：MA3 <code>Store Preset 2.99 /Merge</code>，MA2 <code>Store Preset 2.99 /merge /nc</code>。</p>
+            <p>執行 Offset：MA3 <code>Store Offset /Merge</code>；MA2 會先算出新 offset（目前 offset＋修正量）、存 CSV 給你確認，按「是」才用 <code>Assign … /panoffset= /tiltoffset=</code> 寫入，再把燈改回原 preset。</p>
+          </details>
+        </div></div>
     </div>
   </div>
 </section>
 
 <section class="phone band" id="phone">
   <div class="wrap">
-    <h2>手機當無線鏡頭</h2>
-    <p class="mute" style="margin-top:10px">手機不用裝 App，電腦也不用裝其他軟體。iPhone、iPad、Android 都可以。</p>
+    <h2>用手機當鏡頭</h2>
+    <p class="mute" style="margin-top:10px">不用裝 App。iPhone、iPad、Android 都可以。</p>
     <ol class="plist">
-      <li><b>連同一個網路</b><span>手機和電腦連同一個 Wi‑Fi。場地 Wi‑Fi 不讓裝置互連時，開 Windows「行動熱點」讓手機連電腦，不需要外網。</span></li>
-      <li><b>掃 QR code</b><span>來源選「手機（無線，掃 QR code）」按「開啟」，用手機相機掃跳出來的 QR code，以 Safari 或 Chrome 打開。</span></li>
-      <li><b>第一次的提醒</b><span>出現「連線不是私人連線」時，iPhone 按「顯示詳細資訊 → 造訪此網站」，Android 按「進階 → 繼續前往」。電腦跳 Windows 防火牆詢問時按「允許」。</span></li>
-      <li><b>按開始</b><span>允許相機後，QR 視窗會顯示已連線、每秒張數與延遲。手機橫放上腳架，網頁開在最前面、螢幕保持亮著。</span></li>
+      <li><b>連同一個網路</b><span>手機和電腦連同一個 Wi‑Fi；場地網路不行時，開 Windows「行動熱點」讓手機連電腦。</span></li>
+      <li><b>掃 QR code</b><span>來源選「手機」按「開啟」，用手機相機掃跳出來的 QR code。</span></li>
+      <li><b>允許連線</b><span>看到「連線不是私人連線」時選繼續前往；電腦跳防火牆詢問時按「允許」。</span></li>
+      <li><b>按開始</b><span>允許相機，手機橫放上腳架、螢幕保持亮著。</span></li>
     </ol>
-    <ul class="pnote">
-      <li>每次開啟手機鏡頭都會換一組新的網址，上次的連結會顯示「金鑰不符」，重新掃這次的 QR code 即可。</li>
-      <li>手機網頁下方可以換鏡頭、切 720p／1080p；Android 多半可以「鎖定曝光」，iPhone 瀏覽器不支援。</li>
-      <li>掃不到或打不開時，在 QR 視窗換「電腦 IP」再掃。</li>
-      <li>手機畫面會晚一點到，程式只採用指令送出後拍到的畫面，準度不受影響，每顆燈約 8 秒，比 Depence 視窗慢一些。</li>
-      <li>手機或鏡頭一移動，偵測範圍和瞄準點就要重設。</li>
-    </ul>
+    <p class="mute" style="margin-top:18px">每次開啟都會換新的 QR code；手機一移動，範圍和瞄準點要重設。</p>
   </div>
 </section>
 
-<section class="save band shot" id="save">
+<section class="faq band shot" id="faq">
   <div class="wrap">
-    <h2>兩種存法</h2>
-    <p class="mute" style="margin-top:10px">MA2、MA3 都有這兩個按鈕。</p>
-    <div class="two">
-      <div class="card">
-        <h3>存到 Preset</h3>
-        <p>輸入編號（例如 99），把修正後的位置存成新的 Position preset。空的 preset 會新建，已有內容的只更新這些燈。</p>
-        <dl>
-          <dt>MA3</dt><dd><div class="flow"><code>Store Preset 2.99 /Merge</code></div></dd>
-          <dt>MA2</dt><dd><div class="flow"><code>Store Preset 2.99 /merge /nc</code></div></dd>
-        </dl>
-        <p class="mute" style="margin-top:14px;font-size:15px">MA2 之後可用 Presets to Offsets plugin（原 preset 對修正後 preset）算 offset。plugin 跑完要清掉程式使用者的 programmer，不然會多修一次。</p>
-      </div>
-      <div class="card">
-        <h3>執行 Offset</h3>
-        <p>直接把修正量寫進燈具的 Position offset。</p>
-        <dl>
-          <dt>MA3</dt><dd><div class="flow"><code>Store Offset /Merge</code></div></dd>
-          <dt>MA2</dt><dd>新 offset＝目前 patch 的 Pan/Tilt offset＋程式修正量。先存 CSV 並列出數字給你確認，按「是」才用 <code>Assign … /panoffset= /tiltoffset=</code> 寫入，寫完把燈改回原 Position preset；按「取消」就只計算不寫入。</dd>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="keys band" id="keys">
-  <div class="wrap">
-    <h2>快捷鍵</h2>
-    <p class="mute" style="margin-top:10px">全部都有對應按鈕，不用也可以。</p>
-    <div class="grid" id="keygrid"></div>
-  </div>
-</section>
-
-<section class="tips band" id="tips">
-  <div class="wrap">
-    <h2>注意事項</h2>
-    <div class="two">
-      <div class="card">
-        <h3>好用的習慣</h3>
-        <ul>
-          <li>偵測範圍框大一點，光點太靠近邊緣時，試推可能讓它跑出範圍。</li>
-          <li>MA2 的 TB5 這類多燈點燈具，會依 preset 讀出子燈點（例如 301.2、301.3）逐一對準。</li>
-          <li>MA2 沒填 Position preset 時只能用 Next 逐顆跑，結果標成 #1、#2…，這種結果不能存。</li>
-        </ul>
-      </div>
-      <div class="card warn">
-        <h3>目前的限制</h3>
-        <ul>
-          <li>繞圈搜尋只找目前位置附近約 ±8°，更遠的燈要先手動帶進畫面。</li>
-          <li>同一個使用者如果有其他人在動燈，可能讓結果失準；用專用使用者並留意「可信度低」的列。</li>
-          <li>程式不會自己執行 Store、Save、Delete；只有你在確認視窗按「是」才會存。</li>
-        </ul>
-      </div>
+    <h2>常見問題</h2>
+    <div class="qa">
+      <details><summary>會不會自己改到我的 show？</summary><p>不會。程式不會自己 Store、Save 或 Delete，只有你在確認視窗按「是」才會存。</p></details>
+      <details><summary>找不到光點</summary><p>光點不在畫面內時，程式會在附近約 ±8° 繞圈找；更遠的燈要先手動帶進畫面。偵測範圍框大一點也有幫助。</p></details>
+      <details><summary>畫面太亮、光點糊成一片</summary><p>用預覽下方的亮度／對比滑桿調暗。實體鏡頭請在「鏡頭」區關掉自動曝光、把曝光調低；畫面已經全白時軟體救不回來。</p></details>
+      <details><summary>結果寫「鏡頭角度不適合」</summary><p>這顆燈從鏡頭看過去 Pan 和 Tilt 幾乎往同一方向動，沒辦法判斷。程式已把它放回原位，換個鏡頭位置重跑或手動調即可。</p></details>
+      <details><summary>結果寫「可信度低」</summary><p>修正量超過 10°，或驗證時光點不一致（可能有人在動燈），建議人工看一下再存。</p></details>
+      <details><summary>手機掃不到，或顯示「金鑰不符」</summary><p>在 QR 視窗換「電腦 IP」再掃；「金鑰不符」表示用了舊連結，重新掃這次的 QR code。</p></details>
+      <details><summary>MA2 連線出現「Remote commandline disabled」</summary><p>Telnet 還沒開，到 Setup → Console → Global Settings 設成 Login Enabled。</p></details>
+      <details><summary>有快捷鍵嗎？</summary><p>D 偵測、A 對準這顆、B 整組自動跑、. 下一顆、, 上一顆、J／L Pan−／+、I／K Tilt+／−、Esc 停止。</p></details>
     </div>
   </div>
 </section>
@@ -425,11 +355,6 @@ nav .brand span{display:none}
   </div>
 </footer>
 
-<script>
-{
-  const keys=[['D','偵測'],['A','對準這顆'],['B','整組自動跑'],['.','Next'],[',','Previous'],['J','Pan −'],['L','Pan +'],['I','Tilt +'],['K','Tilt −'],['Esc','停止']];
-  document.getElementById('keygrid').innerHTML=keys.map(([k,t])=>`<div class="key"><kbd>${k}</kbd><span>${t}</span></div>`).join('');
-}
-</script>
+
 </body>
 </html>

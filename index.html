@@ -86,6 +86,11 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(
 .plist span{color:#d6d6d3;font-size:15px}
 @media(max-width:900px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.plist{grid-template-columns:minmax(0,1fr)}}
+.compat{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.compat li{display:flex;gap:14px}
+.compat b{flex:none;width:4.5em}
+.compat span{color:#d6d6d3}
+.dl code{background:rgba(0,0,0,.25);border-color:transparent}
 .quick{background:var(--red);color:#fff}
 .quick ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;counter-reset:q}
 .quick li{background:rgba(0,0,0,.22);padding:22px 20px;counter-increment:q}
@@ -224,7 +229,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
     <h2>三步驟上手</h2>
     <ol>
       <li><b>架鏡頭、點瞄準點</b><span>鏡頭或手機對著舞台，在畫面上點一下燈要打到的位置。</span></li>
-      <li><b>按「整組自動跑」</b><span>填上要修的 Position Preset，程式會一顆一顆把燈對準，大約每顆 4 到 8 秒。</span></li>
+      <li><b>按「整組自動跑」</b><span>填上要修的 Position Preset，程式會一顆一顆把燈對準。每顆約 5 到 14 秒，依畫面來源和偏差大小而定。</span></li>
       <li><b>勾選、存回控台</b><span>看報告確認結果，勾選要存的燈，存成 Preset 或直接寫進 Offset。</span></li>
     </ol>
   </div>
@@ -257,7 +262,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
       <span class="pin" style="left:44%;top:83%">4 結果</span>
       <span class="pin" style="left:76%;top:91.5%">5 存起來</span>
     </div>
-    <p class="cap mute">點按截圖可放大檢視。</p>
+    <p class="cap mute">點按截圖可放大檢視。截圖為較早版本，v0.6.2 的畫面可能略有不同。</p>
     <div class="list">
       <div class="step"><div class="num">1</div><div class="h"><h3>連線</h3></div>
         <ul><li>選 MA3 或 MA2，填 IP 和使用者，按「連線」。</li></ul></div>
@@ -271,7 +276,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
         <div class="d">
           <p>成功的燈已經勾好，按下方其中一個按鈕，確認後才會送到控台：</p>
           <div class="pick">
-            <div><b>存到 Preset</b><span>存成一個新的 Position Preset，原本的不動。想先比對、或 MA2 要用 Presets to Offsets plugin 時用。</span></div>
+            <div><b>存到 Preset</b><span>存成 Position Preset。請填沒用過的編號，原本的才不會動；填到已有的 Preset 會合併進去。想先比對、或 MA2 要用 Presets to Offsets plugin 時用。</span></div>
             <div><b>執行 Offset</b><span>直接寫進燈的 Position offset，所有用到這些燈的 cue 一起修正。</span></div>
           </div>
           <details><summary>送出的指令</summary>
@@ -286,14 +291,19 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
 <section class="phone band" id="phone">
   <div class="wrap">
     <h2>用手機當鏡頭</h2>
-    <p class="mute" style="margin-top:10px">不用裝 App。iPhone、iPad、Android 都可以。</p>
+    <p class="mute" style="margin-top:10px">不用裝 App，手機瀏覽器就能用。需要 Spot On v0.6.0 以上，目前下載區的 v0.5.2 還沒有這個功能。</p>
+    <ul class="compat">
+      <li><b>Android</b><span>已實測整組對準。</span></li>
+      <li><b>iPad</b><span>已實測能連線出畫面，整組對準尚未完整測試。</span></li>
+      <li><b>iPhone</b><span>尚未完整測試。Safari 不支援全螢幕，上場前請先試過。</span></li>
+    </ul>
     <ol class="plist">
       <li><b>連同一個網路</b><span>手機和電腦連同一個 Wi‑Fi；場地網路不行時，開 Windows「行動熱點」讓手機連電腦。</span></li>
       <li><b>掃 QR code</b><span>來源選「手機」按「開啟」，用手機相機掃跳出來的 QR code。</span></li>
       <li><b>允許連線</b><span>看到「連線不是私人連線」時選繼續前往；電腦跳防火牆詢問時按「允許」。</span></li>
       <li><b>按開始</b><span>允許相機，手機橫放上腳架、螢幕保持亮著。</span></li>
     </ol>
-    <p class="mute" style="margin-top:18px">每次開啟都會換新的 QR code；手機一移動，範圍和瞄準點要重設。</p>
+    <p class="mute" style="margin-top:18px">每次開啟都會換新的 QR code；手機一移動，範圍和瞄準點要重設。瀏覽器可能無法鎖定曝光，畫面忽明忽暗時可能影響偵測。</p>
   </div>
 </section>
 
@@ -301,6 +311,8 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <h2>常見問題</h2>
     <div class="qa">
+      <details><summary>一顆燈要多久？</summary><p>抓電腦視窗畫面時，40 顆共 195 秒，平均約 5 秒一顆（MA3，開發階段測試）。用 Android 手機當鏡頭時，每顆 7.6 到 14 秒（MA2，v0.6.2，4 顆燈跑 3 輪）。偏差大、網路慢或畫面不穩時會更久。</p></details>
+      <details><summary>MA2 的密碼會被記錄下來嗎？</summary><p>有可能。連線 MA2 時，控台會把輸入的內容回傳，密碼可能因此以明碼留在「文件\Spot On」的 <code>ma2_telnet_*.log</code> 裡，Telnet 傳輸本身也沒有加密。請不要用你在其他地方也用的密碼；把記錄檔傳給別人前，先檢查並刪掉密碼。</p></details>
       <details><summary>會不會自己改到我的 show？</summary><p>不會。程式不會自己 Store、Save 或 Delete，只有你在確認視窗按「是」才會存。</p></details>
       <details><summary>找不到光點怎麼辦？</summary><p>光點不在畫面內時，程式會在附近約 ±8° 繞圈找；更遠的燈要先手動帶進畫面。偵測範圍框大一點也有幫助。</p></details>
       <details><summary>畫面太亮、光點糊成一片怎麼辦？</summary><p>用預覽下方的亮度／對比滑桿調暗。實體鏡頭請在「鏡頭」區關掉自動曝光、把曝光調低；畫面已經全白時軟體救不回來。</p></details>
@@ -317,12 +329,14 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <div>
       <h2>下載 Spot On</h2>
-      <p style="margin-top:12px;color:#ffe2dd">Windows 安裝版 v0.6.2。雙擊安裝，不需要 Python。裝好之後不用連網際網路，只要電腦和控台（手機鏡頭也是）在同一個區域網路。</p>
+      <p style="margin-top:12px;color:#ffe2dd">目前提供 Windows 安裝版 v0.5.2。雙擊安裝，不需要 Python。裝好之後不用連網際網路，只要電腦和控台在同一個區域網路。</p>
     </div>
     <div>
       <a class="btn dlbtn" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">到 Google Drive 下載安裝檔</a>
       <ul>
-        <li>Google Drive 目前提供的是 v0.5.2，v0.6.2 安裝檔準備中。</li>
+        <li>檔名 <code>SpotOn_Setup_0.5.2.exe</code>，74.7 MB，2026-12-18 更新。</li>
+        <li>本頁說明以 v0.6.2 為準，安裝檔準備中。v0.5.2 沒有手機鏡頭，也不會判斷「鏡頭角度不適合」。</li>
+        <!-- 待補：v0.6.2 安裝檔的檔名、大小、日期、SHA-256（由任務 03 的 Release Candidate 產生） -->
         <li>需要 Windows 10（1903 以上）。</li>
         <li>MA3 需在同一台電腦裝好 grandMA3 onPC 2.5.x；MA2 需 grandMA2 onPC 3.9.x 並開啟 Telnet。</li>
         <li>第一次安裝時 Windows 可能顯示「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」即可。</li>
@@ -336,14 +350,15 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <h2>適用範圍與問題回報</h2>
     <p class="mute" style="margin-top:12px;max-width:44em">Spot On 為必應創造（B'IN LIVE）內部工具，適用於公司燈光設計與現場校正作業，使用者為必應創造燈光團隊與經授權的合作人員。未經授權請勿散布安裝檔。</p>
-    <p style="margin-top:14px">使用上遇到問題，請聯絡提供你安裝檔的窗口，並附上 Spot On 版本、控台版本（MA3／MA2）、出問題的步驟與畫面截圖，方便快速判斷。</p>
+    <p style="margin-top:14px">使用上遇到問題，請聯絡提供你安裝檔的窗口，並附上 Spot On 版本、控台版本（MA3／MA2）、出問題的步驟與畫面截圖，方便快速判斷。附上 MA2 記錄檔前，請先確認裡面沒有密碼。</p>
+    <!-- 待補：問題回報 Google 表單連結（等 Evan 提供後在這裡加按鈕） -->
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <img src="icon.png" alt="">
-    <span>Spot On v0.6.2 · 必應創造（B'IN LIVE）內部工具</span>
+    <span>說明適用 Spot On v0.6.2 · 必應創造（B'IN LIVE）內部工具</span>
     <span>支援 grandMA3 onPC 2.5.x、grandMA2 onPC 3.9.x</span>
   </div>
 </footer>

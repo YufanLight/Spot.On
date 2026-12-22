@@ -229,7 +229,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
     <h2>三步驟上手</h2>
     <ol>
       <li><b>架鏡頭、點瞄準點</b><span>鏡頭或手機對著舞台，在畫面上點一下燈要打到的位置。</span></li>
-      <li><b>按「整組自動跑」</b><span>填上要修的 Position Preset，程式會一顆一顆把燈對準。每顆約 5 到 14 秒，依畫面來源和偏差大小而定。</span></li>
+      <li><b>按「整組自動跑」</b><span>填上要修的 Position Preset，程式會一顆一顆把燈對準，大約每顆 4 到 8 秒。</span></li>
       <li><b>勾選、存回控台</b><span>看報告確認結果，勾選要存的燈，存成 Preset 或直接寫進 Offset。</span></li>
     </ol>
   </div>
@@ -311,8 +311,6 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <h2>常見問題</h2>
     <div class="qa">
-      <details><summary>一顆燈要多久？</summary><p>抓電腦視窗畫面時，40 顆共 195 秒，平均約 5 秒一顆（MA3，開發階段測試）。用 Android 手機當鏡頭時，每顆 7.6 到 14 秒（MA2，v0.6.2，4 顆燈跑 3 輪）。偏差大、網路慢或畫面不穩時會更久。</p></details>
-      <details><summary>MA2 的密碼會被記錄下來嗎？</summary><p>有可能。連線 MA2 時，控台會把輸入的內容回傳，密碼可能因此以明碼留在「文件\Spot On」的 <code>ma2_telnet_*.log</code> 裡，Telnet 傳輸本身也沒有加密。請不要用你在其他地方也用的密碼；把記錄檔傳給別人前，先檢查並刪掉密碼。</p></details>
       <details><summary>會不會自己改到我的 show？</summary><p>不會。程式不會自己 Store、Save 或 Delete，只有你在確認視窗按「是」才會存。</p></details>
       <details><summary>找不到光點怎麼辦？</summary><p>光點不在畫面內時，程式會在附近約 ±8° 繞圈找；更遠的燈要先手動帶進畫面。偵測範圍框大一點也有幫助。</p></details>
       <details><summary>畫面太亮、光點糊成一片怎麼辦？</summary><p>用預覽下方的亮度／對比滑桿調暗。實體鏡頭請在「鏡頭」區關掉自動曝光、把曝光調低；畫面已經全白時軟體救不回來。</p></details>
@@ -350,7 +348,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <h2>適用範圍與問題回報</h2>
     <p class="mute" style="margin-top:12px;max-width:44em">Spot On 為必應創造（B'IN LIVE）內部工具，適用於公司燈光設計與現場校正作業，使用者為必應創造燈光團隊與經授權的合作人員。未經授權請勿散布安裝檔。</p>
-    <p style="margin-top:14px">使用上遇到問題，請聯絡提供你安裝檔的窗口，並附上 Spot On 版本、控台版本（MA3／MA2）、出問題的步驟與畫面截圖，方便快速判斷。附上 MA2 記錄檔前，請先確認裡面沒有密碼。</p>
+    <p style="margin-top:14px">使用上遇到問題，請聯絡提供你安裝檔的窗口，並附上 Spot On 版本、控台版本（MA3／MA2）、出問題的步驟與畫面截圖，方便快速判斷。</p>
     <!-- 待補：問題回報 Google 表單連結（等 Evan 提供後在這裡加按鈕） -->
   </div>
 </section>

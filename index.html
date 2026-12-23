@@ -255,6 +255,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
         <li>建議另建一個程式專用的使用者（例如 <code>Focus</code>），程式的選取和 programmer 就不會跟你混在一起。</li>
         <li><span class="tag">MA3</span> 同一台電腦裝好 grandMA3 onPC 2.5.x。</li>
         <li><span class="tag">MA2</span> Setup → Console → Global Settings，Telnet 設成 <b>Login Enabled</b>，onPC 要在 Session 中。</li>
+        <li>裝好 Spot On 後要先取得授權：第一次開啟會出現授權畫面，請向提供安裝檔的窗口申請。</li>
         <li>第一次用先另存 show，拿少量燈試。</li>
       </ul>
     </div>
@@ -302,7 +303,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
 <section class="phone band" id="phone">
   <div class="wrap">
     <h2>用手機當鏡頭</h2>
-    <p class="mute" style="margin-top:10px">不用裝 App，手機瀏覽器就能用。需要 Spot On v0.6.0 以上，目前下載區的 v0.5.2 還沒有這個功能。</p>
+    <p class="mute" style="margin-top:10px">不用裝 App，手機瀏覽器就能用。需要 Spot On v0.6.0 以上。</p>
     <ul class="compat">
       <li><b>Android</b><span>已實測整組對準。</span></li>
       <li><b>iPad</b><span>已實測能連線出畫面，整組對準尚未完整測試。</span></li>
@@ -326,7 +327,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
       <details><summary>找不到光點怎麼辦？</summary><p>光點不在畫面內時，程式會在附近約 ±8° 繞圈找；更遠的燈要先手動帶進畫面。偵測範圍框大一點也有幫助。</p></details>
       <details><summary>畫面太亮、光點糊成一片怎麼辦？</summary><p>用預覽下方的亮度／對比滑桿調暗。實體鏡頭請在「鏡頭」區關掉自動曝光、把曝光調低；畫面已經全白時軟體救不回來。</p></details>
       <details><summary>結果寫「鏡頭角度不適合」怎麼辦？</summary><p>這顆燈從鏡頭看過去 Pan 和 Tilt 幾乎往同一方向動，沒辦法判斷。程式已把它放回原位，換個鏡頭位置重跑或手動調即可。</p></details>
-      <details><summary>結果寫「可信度低」怎麼辦？</summary><p>修正量超過 10°，或驗證時光點不一致（可能有人在動燈），建議人工看一下再存。</p></details>
+      <details><summary>結果寫「可信度低」怎麼辦？</summary><p>驗證時光點不一致（可能有人在動燈），建議人工看一下再存。修正量大不會被標成可信度低，因為可能是你要把燈打到指定的點。</p></details>
       <details><summary>手機掃不到，或顯示「金鑰不符」怎麼辦？</summary><p>在 QR 視窗換「電腦 IP」再掃；「金鑰不符」表示用了舊連結，重新掃這次的 QR code。</p></details>
       <details><summary>MA2 連線出現「Remote commandline disabled」怎麼辦？</summary><p>Telnet 還沒開，到 Setup → Console → Global Settings 設成 Login Enabled。</p></details>
       <details><summary>可以用來把燈打到指定的點嗎？</summary><p>可以。瞄準點點在哪裡，燈就會對到哪裡，修正量大也沒關係。這種情況請用「存到 Preset」存成新的 Preset；「執行 Offset」會改到這顆燈所有的位置。</p></details>
@@ -343,13 +344,12 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
     </div>
     <div>
       <div class="cta" style="margin-top:0">
-        <a class="btn dlbtn" href="https://drive.google.com/file/d/1GjTfKvUlAvXrH1FGZPnZVM4pL2QJmbC-/view?usp=sharing" target="_blank" rel="noopener">下載 v0.7.0-rc4 測試版</a>
-        <a class="btn" style="border-color:rgba(255,255,255,.6);background:transparent;color:#fff" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">其他版本（含穩定版 v0.5.2）</a>
+        <a class="btn dlbtn" href="https://drive.google.com/file/d/1GjTfKvUlAvXrH1FGZPnZVM4pL2QJmbC-/view?usp=sharing" target="_blank" rel="noopener">下載 v0.7.0</a>
+        <a class="btn" style="border-color:rgba(255,255,255,.6);background:transparent;color:#fff" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">舊版本</a>
       </div>
       <ul>
-        <li>測試版 <code>SpotOn_Setup_0.7.0-rc4.exe</code>，81.9 MB，2026-12-23。還在驗收中，上場前請先另存 show、用少量燈試過。改了什麼請看<a href="#changelog" style="color:#fff">更新日誌</a>。</li>
-        <li>v0.7.0 第一次開啟需要授權啟用，請依畫面指示向提供安裝檔的窗口申請。</li>
-        <li>穩定版 <code>SpotOn_Setup_0.5.2.exe</code>（74.7 MB）沒有手機鏡頭，也不會判斷「鏡頭角度不適合」。</li>
+        <li><code>SpotOn_Setup_0.7.0-rc4.exe</code>，81.9 MB，2026-12-23。改了什麼請看<a href="#changelog" style="color:#fff">更新日誌</a>。</li>
+        <li><b>安裝後需要授權才能使用</b>：第一次開啟時依畫面指示，向提供安裝檔的窗口申請授權。</li>
         <li>需要 Windows 10（1903 以上）。</li>
         <li>MA3 需在同一台電腦裝好 grandMA3 onPC 2.5.x；MA2 需 grandMA2 onPC 3.9.x 並開啟 Telnet。</li>
         <li>第一次安裝時 Windows 可能顯示「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」即可。</li>
@@ -364,7 +364,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <h2>更新日誌</h2>
     <ol class="cl">
-<li><div class="ver"><b>v0.7.0-rc4</b><span>2026-12-23 測試版</span></div><ul><li>MA3 改成依燈號由小到大逐顆選燈，連接控台時不會再讓 onPC 閃退。</li><li>登入控台約 0.3 秒；開啟畫面和連線可以同時進行，不會卡住。</li><li>燈具接近垂直，或起點落在人物、佈景上時，對準更穩定。</li><li>可以用來把燈打到指定的點，修正量大也能處理，建議用「存到 Preset」存。</li><li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li><li>新增授權啟用。</li></ul></li>
+<li><div class="ver"><b>v0.7.0</b><span>2026-12-23</span></div><ul><li>MA3 改成依燈號由小到大逐顆選燈，連接控台時不會再讓 onPC 閃退。</li><li>登入控台約 0.3 秒；開啟畫面和連線可以同時進行，不會卡住。</li><li>燈具接近垂直，或起點落在人物、佈景上時，對準更穩定。</li><li>可以用來把燈打到指定的點，修正量大也能處理，建議用「存到 Preset」存。</li><li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li></ul></li>
 <li><div class="ver"><b>v0.6.2</b><span>2026-12-19</span></div><ul><li>對準變快，用手機鏡頭時每顆約 8 秒。</li><li>Pan 和 Tilt 在畫面上幾乎同方向時，標成「鏡頭角度不適合」並跳下一顆。</li><li>MA2 連線出現「Remote commandline disabled」時會直接提示原因。</li></ul></li>
 <li><div class="ver"><b>v0.6.1</b><span>2026-12-19</span></div><ul><li>手機鏡頭每次開啟都會換新的連線金鑰。</li></ul></li>
 <li><div class="ver"><b>v0.6.0</b><span>2026-12-19</span></div><ul><li>新增手機／iPad 當無線鏡頭：掃 QR code，用瀏覽器就能傳畫面。</li><li>每次執行會記錄每顆燈的用時。</li></ul></li>
@@ -385,7 +385,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
 <footer>
   <div class="wrap">
     <img src="icon.png" alt="">
-    <span>說明適用 Spot On v0.6.2 起的版本 · 必應創造（B'IN LIVE）內部工具</span>
+    <span>說明適用 Spot On v0.7.0 · 必應創造（B'IN LIVE）內部工具</span>
     <span>支援 grandMA3 onPC 2.5.x、grandMA2 onPC 3.9.x</span>
   </div>
 </footer>

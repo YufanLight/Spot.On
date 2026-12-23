@@ -75,7 +75,7 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(
 
 
 .dl{background:var(--red);color:#fff}
-.dl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.dl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:32px;align-items:start}
 .dlbtn{background:#fff;color:#111;border-color:#fff;font-size:17px;min-height:52px}
 .dl ul{margin:18px 0 0;padding-left:1.2em;color:#ffe2dd}
 .dl li+li{margin-top:6px}
@@ -115,6 +115,9 @@ details p{color:#d6d6d3;margin-top:6px}
 .qa details{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px}
 .qa details:not([open]){padding-bottom:4px}
 @media(max-width:760px){.quick ol,.pick{grid-template-columns:minmax(0,1fr)}}
+.next{margin-top:22px;background:rgba(0,0,0,.25);border-radius:12px;padding:16px 18px}
+.next b{display:block}
+.next ul{margin-top:8px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 footer img{width:28px;height:28px;border-radius:6px}
@@ -277,7 +280,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
           <p>成功的燈已經勾好，按下方其中一個按鈕，確認後才會送到控台：</p>
           <div class="pick">
             <div><b>存到 Preset</b><span>存成 Position Preset。請填沒用過的編號，原本的才不會動；填到已有的 Preset 會合併進去。想先比對、或 MA2 要用 Presets to Offsets plugin 時用。</span></div>
-            <div><b>執行 Offset</b><span>直接寫進燈的 Position offset，所有用到這些燈的 cue 一起修正。</span></div>
+            <div><b>執行 Offset</b><span>直接寫進燈的 Position offset，所有用到這些燈的 cue 一起修正。只適合修正小誤差；要把燈打到另一個指定位置時，請用「存到 Preset」。</span></div>
           </div>
           <details><summary>送出的指令</summary>
             <p>存到 Preset：MA3 <code>Store Preset 2.99 /Merge</code>，MA2 <code>Store Preset 2.99 /merge /nc</code>。</p>
@@ -318,6 +321,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
       <details><summary>結果寫「可信度低」怎麼辦？</summary><p>修正量超過 10°，或驗證時光點不一致（可能有人在動燈），建議人工看一下再存。</p></details>
       <details><summary>手機掃不到，或顯示「金鑰不符」怎麼辦？</summary><p>在 QR 視窗換「電腦 IP」再掃；「金鑰不符」表示用了舊連結，重新掃這次的 QR code。</p></details>
       <details><summary>MA2 連線出現「Remote commandline disabled」怎麼辦？</summary><p>Telnet 還沒開，到 Setup → Console → Global Settings 設成 Login Enabled。</p></details>
+      <details><summary>可以用來把燈打到指定的點嗎？</summary><p>可以。瞄準點點在哪裡，燈就會對到哪裡，修正量大也沒關係。這種情況請用「存到 Preset」存成新的 Preset；「執行 Offset」會改到這顆燈所有的位置。</p></details>
       <details><summary>有快捷鍵嗎？</summary><p>D 偵測、A 對準這顆、B 整組自動跑、. 下一顆、, 上一顆、J／L Pan−／+、I／K Tilt+／−、Esc 停止。</p></details>
     </div>
   </div>
@@ -340,6 +344,16 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
         <li>第一次安裝時 Windows 可能顯示「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」即可。</li>
         <li>設定與記錄會存在「文件\Spot On」。</li>
       </ul>
+      <div class="next">
+        <b>下一版 v0.7.0（測試中，尚未提供下載）</b>
+        <ul>
+          <li>MA3：改用燈號由小到大逐顆選燈，連接控台時不再讓 onPC 閃退。</li>
+          <li>登入控台約 0.3 秒，開啟畫面和連線可以同時進行，不會卡住。</li>
+          <li>燈具很靠近垂直或起點落在人物、佈景上時，對準更穩定。</li>
+          <li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li>
+          <li>新增授權啟用：第一次開啟時需要輸入授權。</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

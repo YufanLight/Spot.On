@@ -115,9 +115,15 @@ details p{color:#d6d6d3;margin-top:6px}
 .qa details{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px}
 .qa details:not([open]){padding-bottom:4px}
 @media(max-width:760px){.quick ol,.pick{grid-template-columns:minmax(0,1fr)}}
-.next{margin-top:22px;background:rgba(0,0,0,.25);border-radius:12px;padding:16px 18px}
-.next b{display:block}
-.next ul{margin-top:8px}
+.cl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:2px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cl>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--bg);padding:20px 22px}
+.ver b{display:block;font:800 22px "Inter Tight",sans-serif}
+.ver span{color:var(--mute);font-size:14px}
+.cl>li:first-child .ver span{color:var(--red2);font-weight:700}
+.cl ul{margin:0;padding-left:1.2em;color:#d6d6d3}
+.cl ul li+li{margin-top:4px}
+@media(max-width:600px){.cl>li{grid-template-columns:minmax(0,1fr);gap:8px}}
+.next{margin-top:22px;background:rgba(0,0,0,.25);border-radius:12px;padding:14px 18px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 footer img{width:28px;height:28px;border-radius:6px}
@@ -153,7 +159,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt=""><span>Spot On</span></a>
     <div class="scroll">
-      <a href="#steps">怎麼用</a><a href="#prep">事前準備</a><a href="#phone">手機鏡頭</a><a href="#faq">常見問題</a><a href="#download">下載</a>
+      <a href="#steps">怎麼用</a><a href="#prep">事前準備</a><a href="#phone">手機鏡頭</a><a href="#faq">常見問題</a><a href="#changelog">更新</a><a href="#download">下載</a>
     </div>
   </div>
 </nav>
@@ -344,17 +350,21 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
         <li>第一次安裝時 Windows 可能顯示「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」即可。</li>
         <li>設定與記錄會存在「文件\Spot On」。</li>
       </ul>
-      <div class="next">
-        <b>下一版 v0.7.0（測試中，尚未提供下載）</b>
-        <ul>
-          <li>MA3：改用燈號由小到大逐顆選燈，連接控台時不再讓 onPC 閃退。</li>
-          <li>登入控台約 0.3 秒，開啟畫面和連線可以同時進行，不會卡住。</li>
-          <li>燈具很靠近垂直或起點落在人物、佈景上時，對準更穩定。</li>
-          <li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li>
-          <li>新增授權啟用：第一次開啟時需要輸入授權。</li>
-        </ul>
-      </div>
+      <p class="next"><b>下一版 v0.7.0 測試中</b>，改了哪些地方請看<a href="#changelog" style="color:#fff">更新日誌</a>。</p>
     </div>
+  </div>
+</section>
+
+<section class="log band shot" id="changelog">
+  <div class="wrap">
+    <h2>更新日誌</h2>
+    <ol class="cl">
+<li><div class="ver"><b>v0.7.0</b><span>測試中</span></div><ul><li>MA3 改成依燈號由小到大逐顆選燈，連接控台時不會再讓 onPC 閃退。</li><li>登入控台約 0.3 秒；開啟畫面和連線可以同時進行，不會卡住。</li><li>燈具接近垂直，或起點落在人物、佈景上時，對準更穩定。</li><li>可以用來把燈打到指定的點，修正量大也能處理，建議用「存到 Preset」存。</li><li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li><li>新增授權啟用。</li></ul></li>
+<li><div class="ver"><b>v0.6.2</b><span>2026-12-19</span></div><ul><li>對準變快，用手機鏡頭時每顆約 8 秒。</li><li>Pan 和 Tilt 在畫面上幾乎同方向時，標成「鏡頭角度不適合」並跳下一顆。</li><li>MA2 連線出現「Remote commandline disabled」時會直接提示原因。</li></ul></li>
+<li><div class="ver"><b>v0.6.1</b><span>2026-12-19</span></div><ul><li>手機鏡頭每次開啟都會換新的連線金鑰。</li></ul></li>
+<li><div class="ver"><b>v0.6.0</b><span>2026-12-19</span></div><ul><li>新增手機／iPad 當無線鏡頭：掃 QR code，用瀏覽器就能傳畫面。</li><li>每次執行會記錄每顆燈的用時。</li></ul></li>
+<li><div class="ver"><b>v0.5.2</b><span>2026-12-18</span></div><ul><li>第一個 Windows 安裝版。</li><li>支援 grandMA3 與 grandMA2（含 TB5 這類多燈點燈具）。</li><li>跑完可選「存到 Preset」或「執行 Offset」，確認後才送出。</li><li>預覽下方加入亮度／對比滑桿。</li></ul></li>
+    </ol>
   </div>
 </section>
 

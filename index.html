@@ -79,6 +79,8 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(
 .dlbtn{background:#fff;color:#111;border-color:#fff;font-size:17px;min-height:52px}
 .dl ul{margin:18px 0 0;padding-left:1.2em;color:#ffe2dd}
 .dl li+li{margin-top:6px}
+.dl details p,.dl summary{color:#fff}
+.dl summary::after{color:#fff;border-color:rgba(255,255,255,.5)}
 @media(max-width:900px){.dl .wrap{grid-template-columns:minmax(0,1fr)}}
 .plist{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:14px;overflow:hidden}
 .plist li{background:var(--panel);padding:20px 18px;border-top:4px solid var(--red)}
@@ -337,20 +339,23 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <div>
       <h2>下載 Spot On</h2>
-      <p style="margin-top:12px;color:#ffe2dd">目前提供 Windows 安裝版 v0.5.2。雙擊安裝，不需要 Python。裝好之後不用連網際網路，只要電腦和控台在同一個區域網路。</p>
+      <p style="margin-top:12px;color:#ffe2dd">Windows 安裝版，雙擊安裝，不需要 Python。裝好之後不用連網際網路，只要電腦和控台在同一個區域網路。</p>
     </div>
     <div>
-      <a class="btn dlbtn" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">到 Google Drive 下載安裝檔</a>
+      <div class="cta" style="margin-top:0">
+        <a class="btn dlbtn" href="https://drive.google.com/file/d/1GjTfKvUlAvXrH1FGZPnZVM4pL2QJmbC-/view?usp=sharing" target="_blank" rel="noopener">下載 v0.7.0-rc4 測試版</a>
+        <a class="btn" style="border-color:rgba(255,255,255,.6);background:transparent;color:#fff" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">其他版本（含穩定版 v0.5.2）</a>
+      </div>
       <ul>
-        <li>檔名 <code>SpotOn_Setup_0.5.2.exe</code>，74.7 MB，2026-12-18 更新。</li>
-        <li>本頁說明以 v0.6.2 為準，安裝檔準備中。v0.5.2 沒有手機鏡頭，也不會判斷「鏡頭角度不適合」。</li>
-        <!-- 待補：v0.6.2 安裝檔的檔名、大小、日期、SHA-256（由任務 03 的 Release Candidate 產生） -->
+        <li>測試版 <code>SpotOn_Setup_0.7.0-rc4.exe</code>，81.9 MB，2026-12-23。還在驗收中，上場前請先另存 show、用少量燈試過。改了什麼請看<a href="#changelog" style="color:#fff">更新日誌</a>。</li>
+        <li>v0.7.0 第一次開啟需要授權啟用，請依畫面指示向提供安裝檔的窗口申請。</li>
+        <li>穩定版 <code>SpotOn_Setup_0.5.2.exe</code>（74.7 MB）沒有手機鏡頭，也不會判斷「鏡頭角度不適合」。</li>
         <li>需要 Windows 10（1903 以上）。</li>
         <li>MA3 需在同一台電腦裝好 grandMA3 onPC 2.5.x；MA2 需 grandMA2 onPC 3.9.x 並開啟 Telnet。</li>
         <li>第一次安裝時 Windows 可能顯示「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」即可。</li>
         <li>設定與記錄會存在「文件\Spot On」。</li>
       </ul>
-      <p class="next"><b>下一版 v0.7.0 測試中</b>，改了哪些地方請看<a href="#changelog" style="color:#fff">更新日誌</a>。</p>
+      <details class="sha"><summary>檢查檔案（SHA-256）</summary><p><code>8bcbb63973e83c4033936261aee6ef310544747d25f6ec5530469edafa8d73cd</code></p></details>
     </div>
   </div>
 </section>
@@ -359,7 +364,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <h2>更新日誌</h2>
     <ol class="cl">
-<li><div class="ver"><b>v0.7.0</b><span>測試中</span></div><ul><li>MA3 改成依燈號由小到大逐顆選燈，連接控台時不會再讓 onPC 閃退。</li><li>登入控台約 0.3 秒；開啟畫面和連線可以同時進行，不會卡住。</li><li>燈具接近垂直，或起點落在人物、佈景上時，對準更穩定。</li><li>可以用來把燈打到指定的點，修正量大也能處理，建議用「存到 Preset」存。</li><li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li><li>新增授權啟用。</li></ul></li>
+<li><div class="ver"><b>v0.7.0-rc4</b><span>2026-12-23 測試版</span></div><ul><li>MA3 改成依燈號由小到大逐顆選燈，連接控台時不會再讓 onPC 閃退。</li><li>登入控台約 0.3 秒；開啟畫面和連線可以同時進行，不會卡住。</li><li>燈具接近垂直，或起點落在人物、佈景上時，對準更穩定。</li><li>可以用來把燈打到指定的點，修正量大也能處理，建議用「存到 Preset」存。</li><li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li><li>新增授權啟用。</li></ul></li>
 <li><div class="ver"><b>v0.6.2</b><span>2026-12-19</span></div><ul><li>對準變快，用手機鏡頭時每顆約 8 秒。</li><li>Pan 和 Tilt 在畫面上幾乎同方向時，標成「鏡頭角度不適合」並跳下一顆。</li><li>MA2 連線出現「Remote commandline disabled」時會直接提示原因。</li></ul></li>
 <li><div class="ver"><b>v0.6.1</b><span>2026-12-19</span></div><ul><li>手機鏡頭每次開啟都會換新的連線金鑰。</li></ul></li>
 <li><div class="ver"><b>v0.6.0</b><span>2026-12-19</span></div><ul><li>新增手機／iPad 當無線鏡頭：掃 QR code，用瀏覽器就能傳畫面。</li><li>每次執行會記錄每顆燈的用時。</li></ul></li>
@@ -380,7 +385,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
 <footer>
   <div class="wrap">
     <img src="icon.png" alt="">
-    <span>說明適用 Spot On v0.6.2 · 必應創造（B'IN LIVE）內部工具</span>
+    <span>說明適用 Spot On v0.6.2 起的版本 · 必應創造（B'IN LIVE）內部工具</span>
     <span>支援 grandMA3 onPC 2.5.x、grandMA2 onPC 3.9.x</span>
   </div>
 </footer>

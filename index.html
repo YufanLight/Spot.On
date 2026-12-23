@@ -8,8 +8,8 @@
 <meta property="og:title" content="Spot On｜架好鏡頭，整組燈自動對準">
 <meta property="og:description" content="用鏡頭或手機看光點，自動微調 grandMA3／grandMA2 燈具 Pan/Tilt 對準瞄準點，確認後存回控台。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://evan870901.github.io/Spot.On/">
-<meta property="og:image" content="https://evan870901.github.io/Spot.On/icon.png">
+<meta property="og:url" content="https://yufanlight.github.io/Spot.On/">
+<meta property="og:image" content="https://yufanlight.github.io/Spot.On/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="claude:search" content="Spot On 的使用說明網站：用鏡頭或手機看光點，自動微調 grandMA3／grandMA2 燈具 Pan/Tilt 對準瞄準點，修完存成 Preset 或 Offset。深色舞台插圖開場，接著三步驟上手、事前準備、詳細步驟、手機當鏡頭、常見問題與安裝檔下載。類似軟體的產品介紹頁或快速上手指南。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(
 
 
 .dl{background:var(--red);color:#fff}
-.dl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.dl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:32px;align-items:start}
 .dlbtn{background:#fff;color:#111;border-color:#fff;font-size:17px;min-height:52px}
 .dl ul{margin:18px 0 0;padding-left:1.2em;color:#ffe2dd}
 .dl li+li{margin-top:6px}
@@ -86,6 +86,11 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(
 .plist span{color:#d6d6d3;font-size:15px}
 @media(max-width:900px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.plist{grid-template-columns:minmax(0,1fr)}}
+.compat{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.compat li{display:flex;gap:14px}
+.compat b{flex:none;width:4.5em}
+.compat span{color:#d6d6d3}
+.dl code{background:rgba(0,0,0,.25);border-color:transparent}
 .quick{background:var(--red);color:#fff}
 .quick ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;counter-reset:q}
 .quick li{background:rgba(0,0,0,.22);padding:22px 20px;counter-increment:q}
@@ -110,6 +115,15 @@ details p{color:#d6d6d3;margin-top:6px}
 .qa details{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px}
 .qa details:not([open]){padding-bottom:4px}
 @media(max-width:760px){.quick ol,.pick{grid-template-columns:minmax(0,1fr)}}
+.cl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:2px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cl>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--bg);padding:20px 22px}
+.ver b{display:block;font:800 22px "Inter Tight",sans-serif}
+.ver span{color:var(--mute);font-size:14px}
+.cl>li:first-child .ver span{color:var(--red2);font-weight:700}
+.cl ul{margin:0;padding-left:1.2em;color:#d6d6d3}
+.cl ul li+li{margin-top:4px}
+@media(max-width:600px){.cl>li{grid-template-columns:minmax(0,1fr);gap:8px}}
+.next{margin-top:22px;background:rgba(0,0,0,.25);border-radius:12px;padding:14px 18px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 footer img{width:28px;height:28px;border-radius:6px}
@@ -145,7 +159,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt=""><span>Spot On</span></a>
     <div class="scroll">
-      <a href="#steps">怎麼用</a><a href="#prep">事前準備</a><a href="#phone">手機鏡頭</a><a href="#faq">常見問題</a><a href="#download">下載</a>
+      <a href="#steps">怎麼用</a><a href="#prep">事前準備</a><a href="#phone">手機鏡頭</a><a href="#faq">常見問題</a><a href="#changelog">更新</a><a href="#download">下載</a>
     </div>
   </div>
 </nav>
@@ -257,7 +271,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
       <span class="pin" style="left:44%;top:83%">4 結果</span>
       <span class="pin" style="left:76%;top:91.5%">5 存起來</span>
     </div>
-    <p class="cap mute">點按截圖可放大檢視。</p>
+    <p class="cap mute">點按截圖可放大檢視。截圖為較早版本，v0.6.2 的畫面可能略有不同。</p>
     <div class="list">
       <div class="step"><div class="num">1</div><div class="h"><h3>連線</h3></div>
         <ul><li>選 MA3 或 MA2，填 IP 和使用者，按「連線」。</li></ul></div>
@@ -271,8 +285,8 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
         <div class="d">
           <p>成功的燈已經勾好，按下方其中一個按鈕，確認後才會送到控台：</p>
           <div class="pick">
-            <div><b>存到 Preset</b><span>存成一個新的 Position Preset，原本的不動。想先比對、或 MA2 要用 Presets to Offsets plugin 時用。</span></div>
-            <div><b>執行 Offset</b><span>直接寫進燈的 Position offset，所有用到這些燈的 cue 一起修正。</span></div>
+            <div><b>存到 Preset</b><span>存成 Position Preset。請填沒用過的編號，原本的才不會動；填到已有的 Preset 會合併進去。想先比對、或 MA2 要用 Presets to Offsets plugin 時用。</span></div>
+            <div><b>執行 Offset</b><span>直接寫進燈的 Position offset，所有用到這些燈的 cue 一起修正。只適合修正小誤差；要把燈打到另一個指定位置時，請用「存到 Preset」。</span></div>
           </div>
           <details><summary>送出的指令</summary>
             <p>存到 Preset：MA3 <code>Store Preset 2.99 /Merge</code>，MA2 <code>Store Preset 2.99 /merge /nc</code>。</p>
@@ -286,14 +300,19 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
 <section class="phone band" id="phone">
   <div class="wrap">
     <h2>用手機當鏡頭</h2>
-    <p class="mute" style="margin-top:10px">不用裝 App。iPhone、iPad、Android 都可以。</p>
+    <p class="mute" style="margin-top:10px">不用裝 App，手機瀏覽器就能用。需要 Spot On v0.6.0 以上，目前下載區的 v0.5.2 還沒有這個功能。</p>
+    <ul class="compat">
+      <li><b>Android</b><span>已實測整組對準。</span></li>
+      <li><b>iPad</b><span>已實測能連線出畫面，整組對準尚未完整測試。</span></li>
+      <li><b>iPhone</b><span>尚未完整測試。Safari 不支援全螢幕，上場前請先試過。</span></li>
+    </ul>
     <ol class="plist">
       <li><b>連同一個網路</b><span>手機和電腦連同一個 Wi‑Fi；場地網路不行時，開 Windows「行動熱點」讓手機連電腦。</span></li>
       <li><b>掃 QR code</b><span>來源選「手機」按「開啟」，用手機相機掃跳出來的 QR code。</span></li>
       <li><b>允許連線</b><span>看到「連線不是私人連線」時選繼續前往；電腦跳防火牆詢問時按「允許」。</span></li>
       <li><b>按開始</b><span>允許相機，手機橫放上腳架、螢幕保持亮著。</span></li>
     </ol>
-    <p class="mute" style="margin-top:18px">每次開啟都會換新的 QR code；手機一移動，範圍和瞄準點要重設。</p>
+    <p class="mute" style="margin-top:18px">每次開啟都會換新的 QR code；手機一移動，範圍和瞄準點要重設。瀏覽器可能無法鎖定曝光，畫面忽明忽暗時可能影響偵測。</p>
   </div>
 </section>
 
@@ -308,6 +327,7 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
       <details><summary>結果寫「可信度低」怎麼辦？</summary><p>修正量超過 10°，或驗證時光點不一致（可能有人在動燈），建議人工看一下再存。</p></details>
       <details><summary>手機掃不到，或顯示「金鑰不符」怎麼辦？</summary><p>在 QR 視窗換「電腦 IP」再掃；「金鑰不符」表示用了舊連結，重新掃這次的 QR code。</p></details>
       <details><summary>MA2 連線出現「Remote commandline disabled」怎麼辦？</summary><p>Telnet 還沒開，到 Setup → Console → Global Settings 設成 Login Enabled。</p></details>
+      <details><summary>可以用來把燈打到指定的點嗎？</summary><p>可以。瞄準點點在哪裡，燈就會對到哪裡，修正量大也沒關係。這種情況請用「存到 Preset」存成新的 Preset；「執行 Offset」會改到這顆燈所有的位置。</p></details>
       <details><summary>有快捷鍵嗎？</summary><p>D 偵測、A 對準這顆、B 整組自動跑、. 下一顆、, 上一顆、J／L Pan−／+、I／K Tilt+／−、Esc 停止。</p></details>
     </div>
   </div>
@@ -317,18 +337,34 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
   <div class="wrap">
     <div>
       <h2>下載 Spot On</h2>
-      <p style="margin-top:12px;color:#ffe2dd">Windows 安裝版 v0.6.2。雙擊安裝，不需要 Python。裝好之後不用連網際網路，只要電腦和控台（手機鏡頭也是）在同一個區域網路。</p>
+      <p style="margin-top:12px;color:#ffe2dd">目前提供 Windows 安裝版 v0.5.2。雙擊安裝，不需要 Python。裝好之後不用連網際網路，只要電腦和控台在同一個區域網路。</p>
     </div>
     <div>
       <a class="btn dlbtn" href="https://drive.google.com/drive/folders/1xleryU6C0uqNEVhbnLtea9zlWarsmMXx?usp=sharing" target="_blank" rel="noopener">到 Google Drive 下載安裝檔</a>
       <ul>
-        <li>Google Drive 目前提供的是 v0.5.2，v0.6.2 安裝檔準備中。</li>
+        <li>檔名 <code>SpotOn_Setup_0.5.2.exe</code>，74.7 MB，2026-12-18 更新。</li>
+        <li>本頁說明以 v0.6.2 為準，安裝檔準備中。v0.5.2 沒有手機鏡頭，也不會判斷「鏡頭角度不適合」。</li>
+        <!-- 待補：v0.6.2 安裝檔的檔名、大小、日期、SHA-256（由任務 03 的 Release Candidate 產生） -->
         <li>需要 Windows 10（1903 以上）。</li>
         <li>MA3 需在同一台電腦裝好 grandMA3 onPC 2.5.x；MA2 需 grandMA2 onPC 3.9.x 並開啟 Telnet。</li>
         <li>第一次安裝時 Windows 可能顯示「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」即可。</li>
         <li>設定與記錄會存在「文件\Spot On」。</li>
       </ul>
+      <p class="next"><b>下一版 v0.7.0 測試中</b>，改了哪些地方請看<a href="#changelog" style="color:#fff">更新日誌</a>。</p>
     </div>
+  </div>
+</section>
+
+<section class="log band shot" id="changelog">
+  <div class="wrap">
+    <h2>更新日誌</h2>
+    <ol class="cl">
+<li><div class="ver"><b>v0.7.0</b><span>測試中</span></div><ul><li>MA3 改成依燈號由小到大逐顆選燈，連接控台時不會再讓 onPC 閃退。</li><li>登入控台約 0.3 秒；開啟畫面和連線可以同時進行，不會卡住。</li><li>燈具接近垂直，或起點落在人物、佈景上時，對準更穩定。</li><li>可以用來把燈打到指定的點，修正量大也能處理，建議用「存到 Preset」存。</li><li>「執行 Offset」直接在程式裡完成，存完會讀回數值確認。</li><li>新增授權啟用。</li></ul></li>
+<li><div class="ver"><b>v0.6.2</b><span>2026-12-19</span></div><ul><li>對準變快，用手機鏡頭時每顆約 8 秒。</li><li>Pan 和 Tilt 在畫面上幾乎同方向時，標成「鏡頭角度不適合」並跳下一顆。</li><li>MA2 連線出現「Remote commandline disabled」時會直接提示原因。</li></ul></li>
+<li><div class="ver"><b>v0.6.1</b><span>2026-12-19</span></div><ul><li>手機鏡頭每次開啟都會換新的連線金鑰。</li></ul></li>
+<li><div class="ver"><b>v0.6.0</b><span>2026-12-19</span></div><ul><li>新增手機／iPad 當無線鏡頭：掃 QR code，用瀏覽器就能傳畫面。</li><li>每次執行會記錄每顆燈的用時。</li></ul></li>
+<li><div class="ver"><b>v0.5.2</b><span>2026-12-18</span></div><ul><li>第一個 Windows 安裝版。</li><li>支援 grandMA3 與 grandMA2（含 TB5 這類多燈點燈具）。</li><li>跑完可選「存到 Preset」或「執行 Offset」，確認後才送出。</li><li>預覽下方加入亮度／對比滑桿。</li></ul></li>
+    </ol>
   </div>
 </section>
 
@@ -337,13 +373,14 @@ nav .scroll a:last-child{color:#fff;background:var(--red);font-weight:700}
     <h2>適用範圍與問題回報</h2>
     <p class="mute" style="margin-top:12px;max-width:44em">Spot On 為必應創造（B'IN LIVE）內部工具，適用於公司燈光設計與現場校正作業，使用者為必應創造燈光團隊與經授權的合作人員。未經授權請勿散布安裝檔。</p>
     <p style="margin-top:14px">使用上遇到問題，請聯絡提供你安裝檔的窗口，並附上 Spot On 版本、控台版本（MA3／MA2）、出問題的步驟與畫面截圖，方便快速判斷。</p>
+    <!-- 待補：問題回報 Google 表單連結（等 Evan 提供後在這裡加按鈕） -->
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <img src="icon.png" alt="">
-    <span>Spot On v0.6.2 · 必應創造（B'IN LIVE）內部工具</span>
+    <span>說明適用 Spot On v0.6.2 · 必應創造（B'IN LIVE）內部工具</span>
     <span>支援 grandMA3 onPC 2.5.x、grandMA2 onPC 3.9.x</span>
   </div>
 </footer>
